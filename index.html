@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple online school supplies shop.">
+  <title>Study Corner | School Supplies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Study Corner home">
+      <span class="brand-mark">SC</span>
+      <span>study<span class="brand-accent">corner</span><small>EVERYTHING FOR YOUR NEXT BIG IDEA</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="cart-toggle" id="cartToggle" aria-label="Open shopping cart">
+      <span aria-hidden="true">🛒</span> Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">BACK TO SCHOOL, MADE SIMPLE</p>
+        <h1>Small supplies.<br><em>Big ideas.</em></h1>
+        <p class="hero-description">Find your everyday school essentials in one happy little shop. Get ready to learn, create, and do your best.</p>
+        <a class="primary-link" href="#shop">Explore supplies <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of school supplies">
+        <div class="art-note">make<br>it happen!</div>
+        <div class="pencil pencil-one"></div><div class="pencil pencil-two"></div>
+        <div class="notebook"><span>YOUR<br>IDEAS<br>START HERE</span></div>
+        <div class="star star-one">✦</div><div class="star star-two">✧</div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE GOOD STUFF</p><h2>Shop school supplies</h2></div>
+        <p class="section-note">Useful little things for<br>your everyday school days.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search supplies..." aria-label="Search products"></label>
+        <label class="filter-wrap"><span class="sr-only">Filter products</span>
+          <select id="categoryFilter">
+            <option value="all">All supplies</option>
+            <option value="Writing">Writing</option>
+            <option value="Paper">Paper</option>
+            <option value="Tools">Tools</option>
+            <option value="Organization">Organization</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div class="about-icon">✎</div>
+      <div><p class="eyebrow">A LITTLE NOTE</p><h2>Ready, set, study!</h2><p>Study Corner brings together practical, student-friendly supplies to help make every school day a little more organized and a lot more creative.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">studycorner</a><span>School essentials for curious minds.</span><span>© 2026 Study Corner</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="panel-heading"><div><p class="eyebrow">YOUR PICKS</p><h2>Your cart <span id="cartTitleCount">(0)</span></h2></div><button class="icon-button" id="closeCart" aria-label="Close cart">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Subtotal</span><strong id="cartTotal">₱0.00</strong></div>
+      <p class="cart-hint">Shipping and other fees are not included in this demo.</p>
+      <button class="checkout-button" id="checkoutButton" disabled>Proceed to checkout <span>→</span></button>
+    </div>
+  </aside>
+
+  <section class="checkout-modal modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="modal-heading"><div><p class="eyebrow">ALMOST THERE</p><h2 id="checkoutTitle">Checkout details</h2></div><button class="icon-button" data-close-modal aria-label="Close checkout">✕</button></div>
+    <form id="checkoutForm">
+      <label>Full name<input name="fullName" type="text" placeholder="e.g. Alex Santos" required></label>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+      <label>Shipping address<textarea name="address" rows="3" placeholder="House number, street, barangay, city" required></textarea></label>
+      <label>Payment method<select name="payment" required><option value="">Choose a payment method</option><option>Cash on Delivery</option><option>GCash (Demo)</option><option>Debit/Credit Card (Demo)</option></select></label>
+      <div class="checkout-summary"><span>Order total</span><strong id="checkoutTotal">₱0.00</strong></div>
+      <p class="demo-note">Demo checkout only. No real payment will be collected.</p>
+      <button class="checkout-button" type="submit">Place order <span>→</span></button>
+    </form>
+  </section>
+
+  <section class="confirmation-modal modal" id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle" aria-hidden="true">
+    <div class="success-mark">✓</div>
+    <p class="eyebrow">ORDER RECEIVED</p>
+    <h2 id="confirmationTitle">Thank you for shopping!</h2>
+    <p id="confirmationMessage">Your order has been placed.</p>
+    <div class="confirmation-details" id="confirmationDetails"></div>
+    <button class="checkout-button" id="continueShopping">Continue shopping</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
